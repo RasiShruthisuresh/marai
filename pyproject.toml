@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marai"
+version = "0.1.0"
+description = "Multilingual PII detection & redaction (Tamil, Arabic, Arabizi, English) — rules core + optional GLiNER. 'marai' (மறை) means 'to conceal' in Tamil."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Shruthi" }]
+keywords = ["pii", "redaction", "privacy", "ner", "multilingual", "dpdp", "gdpr", "tamil", "arabic", "aadhaar", "code-mixed"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []   # core is pure stdlib on purpose
+
+[project.optional-dependencies]
+ml = ["gliner>=0.2.5"]
+
+[project.urls]
+Homepage = "https://example.com/marai"
+
+[project.scripts]
+marai = "marai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
