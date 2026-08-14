@@ -1,40 +1,34 @@
 # marai
 
-**Multilingual PII detection & redaction** — Tamil, Arabic, Arabizi, English, and more.
-A zero-dependency rules core plus an optional GLiNER model layer for names & addresses.
+**Multilingual PII detection & redaction** for Tamil, Arabic, Arabizi, English, and more.
+A zero-dependency rules core plus an optional model layer for names and addresses — runs
+**locally**, so your data never leaves your machine.
 
-> **marai** — from Tamil **மறை**, "to conceal / hide / redact." The name also carries
-> *ai* inside it. The tool conceals personal data in your text before it reaches a model,
-> a log, or a dataset — and it runs **locally**, so your data never has to leave your machine.
-
-> ⚠️ **Before publishing:** confirm `marai` is free on PyPI by trying to register it
-> (a search suggests it's available, but only registration is definitive).
+> **marai** — from Tamil **மறை**, *"to conceal / hide."* The name also carries *ai* inside it.
 
 ---
 
-## Why this exists
+## Why marai
 
-Developers cleaning data for training / RAG / logging don't want to paste sensitive data
-into someone's website. They want something that runs **in their own code, as they go**.
-`marai` is that: `pip install`, one function call, done.
+Most PII tools are built English-first and stumble on real-world data: regional scripts,
+transliterated "Arabizi" / Hinglish, and numbers written in Eastern-Arabic digits (٠١٢٣).
+marai is designed for exactly that messy, mixed-script text — and it runs in your own code,
+so sensitive data is never sent to a third-party service.
 
-Structured PII (emails, phones, national IDs — including Eastern-Arabic numerals ٠١٢٣) is
-caught by fast, reliable **rules**. Names and addresses — which have no reliable pattern —
-are caught by an optional **model** (GLiNER). Nothing is sent anywhere.
-
-Its edge is the messy, mixed-script, non-English text — Tamil, Arabic, Arabizi, Hinglish —
-that English-first tools like Presidio and AWS Comprehend handle poorly.
+Two layers:
+- **Rules** catch structured PII (emails, phone numbers, national IDs like Aadhaar and
+  Emirates ID) — fast, dependency-free, and reliable.
+- An optional **model** ([GLiNER](https://github.com/urchade/GLiNER)) catches names and
+  addresses, which have no reliable pattern.
 
 ## Install
 
 ```bash
-pip install -e .              # core only — zero dependencies
-pip install -e ".[ml]"        # + GLiNER model layer for names/addresses
+pip install marai            # core — zero dependencies
+pip install "marai[ml]"      # + model layer for names/addresses
 ```
 
-(Published version would be `pip install marai` / `pip install marai[ml]`.)
-
-## Use it in code
+## Quick start
 
 ```python
 from marai import redact, detect
@@ -52,64 +46,73 @@ Redaction styles via `mask=`:
 | mask          | output for an email                |
 |---------------|------------------------------------|
 | `label`       | `[EMAIL]`                          |
-| `type_detail` | `[AADHAAR]` (uses the specific id) |
+| `type_detail` | `[AADHAAR]` (the specific id type) |
 | `block`       | `██████████`                       |
 | `hash`        | `<EMAIL_3f9a1c>` (stable token)    |
 
-### With the model layer (names & addresses)
+### Names & addresses (model layer)
 
 ```python
 from marai import Redactor
 
-r = Redactor(use_model=True)          # loads GLiNER (first run downloads weights)
+r = Redactor(use_model=True)          # loads GLiNER on first use
 clean, found = r.redact("I'm Sarah Mitchell, call 98765 43210")
-# 'I'm [PERSON], call [PHONE]'
+# "I'm [PERSON], call [PHONE]"
 ```
 
-### Clean a whole dataset as it flows
+### Clean a dataset
 
 ```python
 from marai import redact
 dataset = dataset.map(lambda row: {"text": redact(row["text"])})
 ```
 
-## Use it from the terminal
+## Command line
 
 ```bash
 marai detect "email foo@bar.com or ٠٥٥١٢٣٤٥٦٧"
-marai clean ./training_data/ --mask label        # cleans .txt/.md/.csv/.json/.log in a folder
-marai clean "Aadhaar 1234 5678 9012" --model     # also catch names with GLiNER
+marai clean ./data/ --mask label            # cleans .txt/.md/.csv/.json/.log in a folder
+marai clean "Aadhaar 1234 5678 9012" --model
 ```
 
 ## How it works
 
 ```
-text ──► rules layer   (emails, phones, Aadhaar, Emirates ID; Western + Eastern digits)
-     └──► model layer   (PERSON, ADDRESS, ORG via GLiNER)   ← optional, pip install marai[ml]
-             │
-             ▼
-         merge overlaps (Aadhaar stays ID, not phone) ──► detect() / redact()
+text ─► rules  (emails, phones, Aadhaar, Emirates ID; Western + Eastern digits)
+     └► model  (PERSON, ADDRESS, ORG via GLiNER)   — optional
+              │
+              ▼
+        merge overlaps  ─►  detect() / redact()
 ```
 
-- **Rules** are pure stdlib `re` — no dependencies, fully local, reliable for structured PII.
-- **Model** is [GLiNER](https://github.com/urchade/GLiNER): small (~200M), CPU-friendly, fine-tunable.
+- Rules are pure standard-library `re` — no dependencies, fully local.
+- The model is [GLiNER](https://github.com/urchade/GLiNER): small (~200M), CPU-friendly,
+  and fine-tunable.
 
-## Roadmap (the part that becomes the product)
+## Benchmark
 
-- [ ] **Fine-tune GLiNER** on Tamil / Arabic / Arabizi / Hinglish PII — this is the moat.
-- [ ] **Publish an accuracy benchmark** vs. Microsoft Presidio & AWS Comprehend on code-mixed text.
-- [ ] Aadhaar **Verhoeff checksum** validation to cut false positives.
-- [ ] Per-country ID recognisers (PAN, GSTIN, Saudi/UAE IDs) with validation.
-- [ ] A hosted API (FastAPI) built on this same core, for teams who don't want to run the model.
-- [ ] Framework plugins: n8n node, LangChain / LlamaIndex component.
+The `benchmark/` folder compares marai against Microsoft Presidio on a labelled multilingual
+test set (English, Tamil, Arabic, Arabizi), scored on recall (a missed span is a leak):
 
-## Caveats (be honest with users)
+```bash
+python benchmark/run.py --model
+```
 
-- Rules here are **demo-grade**: phone/ID patterns are tuned for common formats and will need
-  hardening + checksum validation for production.
-- The model layer can over-predict names (a known GLiNER trait) — use thresholds and, for
-  high-stakes data, human-in-the-loop review.
+The gold set is synthetic and intended as a demonstration, not a formal study.
+
+## Roadmap
+
+- Fine-tune the model layer on Tamil / Arabic / Arabizi / Hinglish PII.
+- Expand the labelled benchmark with real (public / consented) text.
+- Aadhaar Verhoeff-checksum validation to reduce false positives.
+- More national-ID recognisers (PAN, GSTIN, Saudi/UAE IDs).
+
+## Notes
+
+- The rules patterns cover common formats and will benefit from hardening and checksum
+  validation for production use.
+- The model layer can over-predict names; for high-stakes data, use human review.
 
 ## License
 
-MIT.
+MIT — see [LICENSE](LICENSE).
