@@ -16,3 +16,9 @@ dist/
 .vscode/
 .idea/
 .env
+
+# training artifacts: never commit raw data or model weights
+training/data/
+training/data_*/
+training/marai-gliner/
+training/*.log
