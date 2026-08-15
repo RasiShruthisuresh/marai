@@ -160,6 +160,12 @@ def main():
         focal_loss_alpha=0.75,
         focal_loss_gamma=2,
         num_train_epochs=args.epochs,
+        # GLiNER's train_model() has its own internal default step budget that
+        # HF's TrainingArguments prioritizes over num_train_epochs whenever
+        # max_steps > 0 -- confirmed the hard way (a run silently trained ~30
+        # epochs on a 3-epoch request, overfitting badly past epoch 3).
+        # max_steps=-1 forces num_train_epochs above to actually be respected.
+        max_steps=-1,
         eval_strategy="epoch",
         save_strategy="epoch",
         save_total_limit=2,
@@ -172,13 +178,30 @@ def main():
     )
 
     final_dir = str(Path(args.output_dir) / "final")
-    trainer.save_model(final_dir)
-    print(f"\nFine-tuned model saved to {final_dir}")
+    best_ckpt = trainer.state.best_model_checkpoint
+    if best_ckpt:
+        # Copy the best checkpoint straight from disk rather than trusting
+        # trainer.save_model() / the in-memory model: load_best_model_at_end's
+        # end-of-training reload has a verified key-prefix mismatch bug in the
+        # installed gliner version (missing/unexpected keys covering the whole
+        # network), which silently no-ops -- leaving the LAST epoch's
+        # (possibly overfit) weights in memory instead of the best epoch's.
+        # The on-disk checkpoint written during normal per-epoch saving isn't
+        # affected by that bug, so read the real weights from there instead.
+        import shutil
+        shutil.rmtree(final_dir, ignore_errors=True)
+        shutil.copytree(best_ckpt, final_dir)
+        print(f"\nBest checkpoint was {best_ckpt} (eval_loss={trainer.state.best_metric:.4f}); copied to {final_dir}")
+    else:
+        trainer.save_model(final_dir)
+        print(f"\nFine-tuned model saved to {final_dir}")
     print("Remember: Colab VMs are ephemeral -- download/persist this before the session ends.")
 
     if args.push_to_hub:
         print(f"Pushing to hf.co/{args.push_to_hub} ...")
-        trainer.model.push_to_hub(args.push_to_hub)
+        # Reload from final_dir (verified-good on-disk weights) rather than
+        # pushing trainer.model directly, for the same reason as above.
+        GLiNER.from_pretrained(final_dir, load_tokenizer=True).push_to_hub(args.push_to_hub)
         print("Done. Point Redactor(model_name=...) at that repo id.")
 
 
