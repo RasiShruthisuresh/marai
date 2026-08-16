@@ -18,10 +18,11 @@ def marai_rules():
     return fn
 
 
-# ---------- marai (rules + GLiNER) ----------
-def marai_full():
+# ---------- marai (rules + GLiNER, stock or fine-tuned) ----------
+def marai_full(model_name=None):
     from marai import Redactor
-    r = Redactor(use_model=True)   # loads GLiNER (needs marai[ml] + first-run download)
+    kwargs = {"model_name": model_name} if model_name else {}
+    r = Redactor(use_model=True, **kwargs)   # loads GLiNER (needs marai[ml] + first-run download)
 
     def fn(text):
         return [{"start": e.start, "end": e.end, "type": e.type} for e in r.detect(text)]
@@ -51,7 +52,11 @@ def presidio(language="en"):
 
 
 # ---------- registry: only return what actually imports ----------
-def available(use_model=False, presidio_lang="en"):
+def available(use_model=False, presidio_lang="en", finetuned_model=None):
+    """finetuned_model: HF repo id or local path of a fine-tuned GLiNER checkpoint.
+    When set (and use_model=True), adds a second marai row using it alongside
+    the stock-GLiNER row, so the two are directly comparable.
+    """
     systems = {}
     try:
         systems["marai (rules)"] = marai_rules()
@@ -59,9 +64,14 @@ def available(use_model=False, presidio_lang="en"):
         print(f"  skip marai rules: {e}")
     if use_model:
         try:
-            systems["marai (rules+GLiNER)"] = marai_full()
+            systems["marai (rules+GLiNER stock)"] = marai_full()
         except Exception as e:
-            print(f"  skip marai+GLiNER: {e}")
+            print(f"  skip marai+GLiNER stock: {e}")
+        if finetuned_model:
+            try:
+                systems["marai (rules+GLiNER fine-tuned)"] = marai_full(finetuned_model)
+            except Exception as e:
+                print(f"  skip marai+GLiNER fine-tuned ({finetuned_model}): {e}")
     try:
         systems["presidio"] = presidio(presidio_lang)
     except Exception as e:

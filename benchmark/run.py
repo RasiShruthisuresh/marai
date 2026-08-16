@@ -1,7 +1,10 @@
 """Run the benchmark and print comparison tables.
 
     python benchmark/run.py                          # rules-only vs presidio (if installed)
-    python benchmark/run.py --model                  # also run marai + GLiNER
+    python benchmark/run.py --model                  # also run marai + stock GLiNER
+    python benchmark/run.py --model --finetuned-model your-name/marai-gliner-v1
+                                                       # + a fine-tuned checkpoint, for
+                                                       # a direct fine-tuned vs stock row
     python benchmark/run.py --gold benchmark/gold.jsonl --mode overlap
 
 RECALL is highlighted because a missed span = a PII leak.
@@ -31,7 +34,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gold", default=os.path.join(os.path.dirname(__file__), "gold.jsonl"))
     ap.add_argument("--mode", default="overlap", choices=["overlap", "exact"])
-    ap.add_argument("--model", action="store_true", help="also run marai + GLiNER")
+    ap.add_argument("--model", action="store_true", help="also run marai + stock GLiNER")
+    ap.add_argument("--finetuned-model", default=None,
+                     help="HF repo id or local path of a fine-tuned GLiNER checkpoint; "
+                          "adds a second marai row alongside stock GLiNER (implies --model)")
     ap.add_argument("--presidio-lang", default="en")
     args = ap.parse_args()
 
@@ -41,7 +47,11 @@ def main():
     records = scorer.load(args.gold)
     print(f"\nGold set: {len(records)} examples  |  match mode: {args.mode}\n")
 
-    systems = adapters.available(use_model=args.model, presidio_lang=args.presidio_lang)
+    systems = adapters.available(
+        use_model=args.model or bool(args.finetuned_model),
+        presidio_lang=args.presidio_lang,
+        finetuned_model=args.finetuned_model,
+    )
     if not systems:
         sys.exit("no systems available to benchmark.")
 

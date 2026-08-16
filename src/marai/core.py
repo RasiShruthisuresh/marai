@@ -18,15 +18,26 @@ class Entity:
         return f"Entity({self.type}, {self.start}:{self.end}, {self.text!r}, {self.source})"
 
 
-def _merge(ents: list[Entity]) -> list[Entity]:
-    """Drop overlapping spans, keeping the earlier / longer one. Stable: when
-    two spans are identical, whichever was added first (rules order) wins, so a
-    12-digit Aadhaar stays an ID instead of being relabelled a phone number."""
-    ordered = sorted(ents, key=lambda e: (e.start, -(e.end - e.start)))
-    kept: list[Entity] = []
+def _place(entities: list[Entity], kept: list[Entity]) -> list[Entity]:
+    """Greedily add non-overlapping entities (earlier / longer wins ties) to kept,
+    skipping any that overlap something already there."""
+    ordered = sorted(entities, key=lambda e: (e.start, -(e.end - e.start)))
     for e in ordered:
         if not any(e.start < k.end and e.end > k.start for k in kept):
             kept.append(e)
+    return kept
+
+
+def _merge(ents: list[Entity]) -> list[Entity]:
+    """Drop overlapping spans. Rule-sourced entities always win over model-sourced
+    ones on overlap: rules and the model never legitimately compete for the same
+    PII type (rules only ever produce EMAIL/PHONE/ID, the model only ever produces
+    PERSON/ADDRESS/ORG), so an overlap means the model mislabelled a span rules
+    already matched exactly -- e.g. an Aadhaar number should stay an ID, not get
+    swallowed into a model-predicted ORG span that happens to start earlier.
+    Within each source, ties keep the earlier / longer span."""
+    kept = _place([e for e in ents if e.source == "rule"], [])
+    kept = _place([e for e in ents if e.source != "rule"], kept)
     return sorted(kept, key=lambda e: e.start)
 
 

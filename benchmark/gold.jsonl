@@ -118,3 +118,45 @@
 {"lang": "ar", "text": "مرحبا، اسمي محمد سعيد. رقمي ٠٥٠١٢٣٤٥٦٧ وهويتي ٧٨٤-١٩٩٠-١٢٣٤٥٦٧-١.", "entities": [{"start": 12, "end": 21, "type": "PERSON"}, {"start": 28, "end": 38, "type": "PHONE"}, {"start": 46, "end": 64, "type": "ID"}]}
 {"lang": "arabizi", "text": "call Layla 3ala 0501234567", "entities": [{"start": 5, "end": 10, "type": "PERSON"}, {"start": 16, "end": 26, "type": "PHONE"}]}
 {"lang": "en", "text": "Please call +44 7700 900123 and email priya_nair@sample.in.", "entities": [{"start": 12, "end": 27, "type": "PHONE"}, {"start": 38, "end": 58, "type": "EMAIL"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "' '' இந்திய தேசிய காங்கிரசு '' '", "entities": [{"start": 5, "end": 27, "type": "ORG"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "** ஹனோய் ( தூதரகம் )", "entities": [{"start": 3, "end": 8, "type": "ADDRESS"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "இது காஞ்சிபுரம் மக்களவைத் தொகுதியில் அடங்கியுள்ளது .", "entities": [{"start": 4, "end": 36, "type": "ORG"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "திருப்பெரும்புதூர் ( சட்டமன்றத் தொகுதி )", "entities": [{"start": 0, "end": 40, "type": "ORG"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "இவ்விடம் தஞ்சாவூர் மாவட்டத்தில் உள்ள திருவையாறு ஆகும் .", "entities": [{"start": 9, "end": 31, "type": "ADDRESS"}, {"start": 37, "end": 47, "type": "ADDRESS"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "வன்னியர்களை பள்ளி என்றும் அழைப்பர்", "entities": [{"start": 0, "end": 11, "type": "ORG"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "வழிமாற்று அண்ணா பல்கலைக்கழகம் சென்னை - மண்டல அலுவலகம் மதுரை", "entities": [{"start": 10, "end": 59, "type": "ORG"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "1938இல் நாட்சி ஜெர்மனி ஆஸ்திரியாவைக் கைப்பற்றியது .", "entities": [{"start": 8, "end": 22, "type": "ADDRESS"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "ஆனாலும் , சிறிசேனவிற்கும் , ரணில் விக்கிரமசிங்க அரசுக்கும் தனது ஆதரவைத் தொடர்வதாக அறிவித்தார் .", "entities": [{"start": 10, "end": 25, "type": "PERSON"}, {"start": 28, "end": 47, "type": "PERSON"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "வழிமாற்று பிப்ரா சட்டமன்றத் தொகுதி ( கிழக்கு சம்பாரண் மாவட்டம் )", "entities": [{"start": 10, "end": 64, "type": "ADDRESS"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "அவற்றை இக்கோவிலுக்குக் கொடையாக திருத்தந்தை ஒன்பதாம் பயஸ் அளித்தார் .", "entities": [{"start": 31, "end": 56, "type": "PERSON"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "சிவக்குமார் , இந்திய தேசிய காங்கிரசு", "entities": [{"start": 14, "end": 36, "type": "ORG"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "** காபூல் ( தூதரகம் )", "entities": [{"start": 3, "end": 9, "type": "ADDRESS"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "ஒன்பது ஆண்டுகள் கழித்து குண்டூரையும் , மச்சிலிப்பட்டணத்தையும் கைப்பற்றினர் .", "entities": [{"start": 39, "end": 61, "type": "ADDRESS"}]}
+{"lang": "ta", "source": "wikiann-test-real", "text": "இது சோழ மன்னர்களின் ஆட்சிக்கு உட்பட்டிருந்த பகுதி .", "entities": [{"start": 4, "end": 7, "type": "ADDRESS"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "இந்தியா , ஆஸ்திரேலியா , இலங்கை .", "entities": [{"start": 0, "end": 7, "type": "ADDRESS"}, {"start": 10, "end": 21, "type": "ADDRESS"}, {"start": 24, "end": 30, "type": "ADDRESS"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "மாதவரம் , திருவொற்றியூர்", "entities": [{"start": 0, "end": 7, "type": "ADDRESS"}, {"start": 10, "end": 24, "type": "ADDRESS"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "இறுதிப் போட்டி வியன்னாவில் ஜூன் 29 - ம் தேதி நடக்கிறது", "entities": [{"start": 15, "end": 26, "type": "ADDRESS"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "மே 2ம் தேதி குழுவின் முன் விசாரிக்கப்பட்ட Javier Solana உம் இதேபோன்ற நிலைப்பாட்டைத்தான் கொண்டார் .", "entities": [{"start": 42, "end": 55, "type": "PERSON"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "பொது சேவை ஆணையம் ( நடைமுறை", "entities": [{"start": 0, "end": 16, "type": "ORG"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "அந்த கொலை வழக்கில் கௌசல்யாவின் பெற்றோர் சின்னசாமி , அன்னலட்சுமி உள்ளிட்ட 11 பேர் மீது வழக்குப்பதிவு செய்யப்பட்டு கைது செய்யப்பட்டு வழக்கு விசாரணை நடைபெற்றது .", "entities": [{"start": 19, "end": 30, "type": "PERSON"}, {"start": 40, "end": 49, "type": "PERSON"}, {"start": 52, "end": 63, "type": "PERSON"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "அசாமில் கர்பி - ஆங்லாங் சுயாட்சிப் பேரவை , திமா ஹசாவ் சுயாட்சி மாவட்டப் பேரவை , போடோலாந்து பிரதேசப் பேரவை இப்படி ஆறாவது அட்டவணைப்படிதான் உருவாக்கப்பட்டுள்ளன .", "entities": [{"start": 0, "end": 7, "type": "ADDRESS"}, {"start": 8, "end": 40, "type": "ORG"}, {"start": 43, "end": 77, "type": "ORG"}, {"start": 80, "end": 105, "type": "ORG"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "சோண்டா பிராந்தியத்தில் , முஸ்லிம் படையெடுப்பாளர்கள் தாக்குவார்கள் என்ற பயம் எப்போதும் இருந்தது .", "entities": [{"start": 0, "end": 6, "type": "ADDRESS"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "உயர் நீதிமன்றத்தின் நீதியரசர் விஜித் மலல்கொட , அமைச்சின் முன்னாள் செயலாளர் பத்மசிறி ஜயமான்ன மற்றும் முன்னாள் பொலிஸ்மா அதிபர் என் . கே . இளங்ககோன் ஆகியோர் இந்த மூவரடங்கிய விசாரணைக் குழுவில் அங்கம் வகிக்கின்றனர் .", "entities": [{"start": 30, "end": 44, "type": "PERSON"}, {"start": 75, "end": 91, "type": "PERSON"}, {"start": 125, "end": 145, "type": "PERSON"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "மருந்துகள் உற்பத்தி , விற்பனை மற்றும் விநியோகம் செய்வதற்கான உரிமங்கள் , மாநில உரிமம் வழங்கும் ஆணையத்தால் ( SLA ) வழங்கப்படுகின்றன .", "entities": [{"start": 72, "end": 104, "type": "ORG"}, {"start": 107, "end": 110, "type": "ORG"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "இந்த ஆணையம் சம்பந்தப்பட்ட மாநில அரசால் நியமிக்கப்படுகிறது .", "entities": [{"start": 26, "end": 38, "type": "ORG"}]}
+{"lang": "ta", "source": "naamapadam-test-real", "text": "வாட்சன் நிலைத்துநின்று விளையாடினார் .", "entities": [{"start": 0, "end": 7, "type": "PERSON"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "تعلم في جامعة نورث وسترن في .", "entities": [{"start": 8, "end": 27, "type": "ORG"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "تحويل ده‌شهر ( مقاطعة كلاردشت )", "entities": [{"start": 6, "end": 31, "type": "ADDRESS"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "تحويل ويلفريد أورباين إيلفيس إندزانغا", "entities": [{"start": 6, "end": 37, "type": "PERSON"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "تحويل مقاطعة روش ( كانساس )", "entities": [{"start": 6, "end": 27, "type": "ADDRESS"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "تحويل قائمة المواضيع الأساسية في علم الاجتماع", "entities": [{"start": 6, "end": 45, "type": "ADDRESS"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "بشير الجميل - الرئيس السابق المنتخب، مؤسس القوات اللبنانية ، نجل بيار الجميل .", "entities": [{"start": 0, "end": 11, "type": "PERSON"}, {"start": 42, "end": 58, "type": "ORG"}, {"start": 65, "end": 76, "type": "PERSON"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "' '' راغون يسنيتس '' ' هي بلدة ألمانية تقع في ألمانيا في ساكسونيا أنهالت .", "entities": [{"start": 26, "end": 38, "type": "ADDRESS"}, {"start": 46, "end": 53, "type": "ADDRESS"}, {"start": 57, "end": 72, "type": "ADDRESS"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "تحويل أتيا ( سرقسطة )", "entities": [{"start": 6, "end": 21, "type": "ADDRESS"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "بطولة أمم أوروبا لكرة السلة 2013", "entities": [{"start": 0, "end": 32, "type": "ORG"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "تحويل نديم كريم المقصوصي", "entities": [{"start": 6, "end": 24, "type": "PERSON"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "محمد عبد الغني الجمسي", "entities": [{"start": 0, "end": 21, "type": "PERSON"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "تحويل بندر تورك ( نرغسان )", "entities": [{"start": 6, "end": 26, "type": "ADDRESS"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "تحويل مسجد مضائق مالاكا", "entities": [{"start": 6, "end": 23, "type": "ORG"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "تحويل فرديناند ألبين باكس", "entities": [{"start": 6, "end": 25, "type": "PERSON"}]}
+{"lang": "ar", "source": "wikiann-test-real", "text": "تعلم في جامعة فيينا .", "entities": [{"start": 8, "end": 19, "type": "ORG"}]}
