@@ -60,6 +60,21 @@ clean, found = r.redact("I'm Sarah Mitchell, call 98765 43210")
 # "I'm [PERSON], call [PHONE]"
 ```
 
+### Using a fine-tuned model
+
+The default checkpoint (`urchade/gliner_multi_pii-v1`) is a general-purpose starting point.
+For real Tamil / Arabic / Telugu accuracy, fine-tune it on your own data (see `training/`)
+and point `model_name` at the result — a local checkpoint dir or a Hugging Face repo id both
+work:
+
+```python
+r = Redactor(use_model=True, model_name="training/marai-gliner/final")   # local checkpoint
+r = Redactor(use_model=True, model_name="your-username/marai-gliner-v1") # or a pushed HF repo
+```
+
+On marai's benchmark, fine-tuning lifted ADDRESS recall from 37.5% to 71.9% and overall
+recall from 92.3% to 97.2% — see [Benchmark](#benchmark) below.
+
 ### Clean a dataset
 
 ```python
@@ -73,6 +88,7 @@ dataset = dataset.map(lambda row: {"text": redact(row["text"])})
 marai detect "email foo@bar.com or ٠٥٥١٢٣٤٥٦٧"
 marai clean ./data/ --mask label            # cleans .txt/.md/.csv/.json/.log in a folder
 marai clean "Aadhaar 1234 5678 9012" --model
+marai detect "..." --model-name your-username/marai-gliner-v1   # fine-tuned checkpoint
 ```
 
 ## How it works
@@ -88,22 +104,45 @@ text ─► rules  (emails, phones, Aadhaar, Emirates ID; Western + Eastern digi
 - Rules are pure standard-library `re` — no dependencies, fully local.
 - The model is [GLiNER](https://github.com/urchade/GLiNER): small (~200M), CPU-friendly,
   and fine-tunable.
+- On overlap, rules always win: rules and the model never legitimately compete for the same
+  PII type (rules only ever produce EMAIL/PHONE/ID; the model only ever produces
+  PERSON/ADDRESS/ORG), so an overlap means the model mislabelled a span rules already
+  matched exactly.
 
 ## Benchmark
 
 The `benchmark/` folder compares marai against Microsoft Presidio on a labelled multilingual
-test set (English, Tamil, Arabic, Arabizi), scored on recall (a missed span is a leak):
+gold set (English, Tamil, Arabic, Arabizi) — 162 examples: 120 synthetic + 42 real, held-out
+examples from public NER datasets. Scored on recall first (a missed span is a leak):
 
 ```bash
-python benchmark/run.py --model
+python benchmark/run.py                                                  # rules vs presidio
+python benchmark/run.py --model                                          # + stock GLiNER
+python benchmark/run.py --finetuned-model your-username/marai-gliner-v1  # + your fine-tune
 ```
 
-The gold set is synthetic and intended as a demonstration, not a formal study.
+Latest result, stock vs. a Tamil/Arabic/Telugu-fine-tuned checkpoint:
+
+| system | precision | recall | F1 |
+|---|---|---|---|
+| rules only | 100.0 | 51.8 | 68.2 |
+| rules + GLiNER (stock) | 96.8 | 92.3 | 94.5 |
+| **rules + GLiNER (fine-tuned)** | 92.4 | **97.2** | **94.8** |
+| presidio | 86.1 | 59.8 | 70.6 |
+
+Fine-tuning's biggest wins: ADDRESS recall 37.5%→71.9%, Arabic recall 88.9%→98.0%, Tamil
+87.0%→93.0%. See `benchmark/README.md` for the full per-language / per-type breakdown and how
+the real examples were sourced (and licensed — one source's license is unclear, flagged
+there). The gold set is still small enough to be a demonstration, not a formal study.
 
 ## Roadmap
 
-- Fine-tune the model layer on Tamil / Arabic / Arabizi / Hinglish PII.
-- Expand the labelled benchmark with real (public / consented) text.
+- ~~Fine-tune the model layer on Tamil / Arabic / Arabizi / Hinglish PII.~~ Done — see
+  [Using a fine-tuned model](#using-a-fine-tuned-model) and the benchmark above.
+- Expand the labelled benchmark further with more real (public / consented) text, beyond the
+  current 42 held-out examples — and resolve the wikiann licensing question before relying on
+  it for a commercial release.
+- Fine-tune on Hinglish specifically (current fine-tune covers Tamil / Arabic / Telugu).
 - Aadhaar Verhoeff-checksum validation to reduce false positives.
 - More national-ID recognisers (PAN, GSTIN, Saudi/UAE IDs).
 

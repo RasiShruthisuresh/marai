@@ -38,13 +38,19 @@ def main(argv=None):
                    help="how to replace PII (default: label)")
     c.add_argument("--model", action="store_true",
                    help="also detect names/addresses with GLiNER (needs marai[ml])")
+    c.add_argument("--model-name", default=None,
+                   help="local checkpoint dir or HF repo id of a fine-tuned GLiNER model "
+                        "(default: marai's stock checkpoint); implies --model")
 
     d = sub.add_parser("detect", help="list detected PII without redacting")
     d.add_argument("target", help="literal text, a file path, or a directory")
     d.add_argument("--model", action="store_true")
+    d.add_argument("--model-name", default=None)
 
     args = p.parse_args(argv)
-    r = Redactor(use_model=getattr(args, "model", False))
+    model_name = getattr(args, "model_name", None)
+    kwargs = {"model_name": model_name} if model_name else {}
+    r = Redactor(use_model=getattr(args, "model", False) or bool(model_name), **kwargs)
 
     for name, text in _gather(args.target):
         if args.cmd == "clean":
