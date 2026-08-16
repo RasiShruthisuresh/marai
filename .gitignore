@@ -16,6 +16,7 @@ dist/
 .vscode/
 .idea/
 .env
+CLAUDE.md
 
 # training artifacts: never commit raw data or model weights
 training/data/
