@@ -16,6 +16,12 @@ class GlinerDetector:
     _MAP = {"person": "PERSON", "address": "ADDRESS", "organization": "ORG"}
 
     def __init__(self, model_name: str = "urchade/gliner_multi_pii-v1", threshold: float = 0.5):
+        """model_name: a local directory (e.g. "training/marai-gliner/final")
+        or a Hugging Face repo id (e.g. "your-username/marai-gliner-v1", incl.
+        private repos if you're authenticated — set HF_TOKEN or run
+        `huggingface-cli login`). GLiNER.from_pretrained() detects which one
+        it's given automatically.
+        """
         try:
             from gliner import GLiNER
         except ImportError as e:  # pragma: no cover
@@ -24,8 +30,18 @@ class GlinerDetector:
                 "    pip install marai[ml]\n"
                 "(downloads model weights on first use — needs internet)."
             ) from e
+        from ._tokenize import tokenize
         self.threshold = threshold
         self.model = GLiNER.from_pretrained(model_name)
+        # Swap in our splitter post-construction rather than passing
+        # words_splitter= to from_pretrained: GLiNER forwards **model_kwargs
+        # to both the data processor (which wants words_splitter) and the
+        # raw model class (which doesn't accept it and has no **kwargs),
+        # so passing it through from_pretrained raises TypeError. Overriding
+        # the processor's attribute directly avoids that path. Default splitter
+        # shatters Tamil/Telugu text into one token per Unicode codepoint
+        # (see _tokenize.py) — verified against the installed gliner package.
+        self.model.data_processor.words_splitter = tokenize
 
     def detect(self, text: str):
         from .core import Entity
